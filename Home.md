@@ -43,6 +43,8 @@ If you make your `/web/` file system world readable then you can have a group of
     # grant permissions rwxrwxr-x 
     chmod -R 775 /web
 
+With this approach the `www-data` user (nginx) and `tomcat7` user (Lucee) always have read permission, and so does any other user. Anyone in the webmasters group or root can modify files in the web root. If you wanted to give Lucee fill write access to the web root, you would just add tomcat7 to the webmasters group the same way we added pete and andy.
+
 ## Accessing log files
 
 The log files for nginx are located in `/var/log/nginx` users will need to be root, sudo or a member of the `adm` (administrators) group to access the log files.
