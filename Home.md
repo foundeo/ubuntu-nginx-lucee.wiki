@@ -23,9 +23,10 @@ This setup also means that Lucee cannot write files into the web root, if you ha
     chown -R tomcat7:www-data /web/example.com/www/images/uploads/
 
 
-**Important Note** - if you have files above the web root (such as configuration files) that the web server should not have access to, but Lucee needs access to you can change ownership of such files to:
+**Important Note** - if you have files above the web root (such as configuration files, certificates, keys, etc) that the web server should not have access to, but Lucee needs access to you can change ownership of such files to:
 
     chown root:tomcat7 /web/example.com/conf/config.xml
+    chmod 740 /web/example.com/conf/config.xml
 
 ### A more flexible but less secure file permission setup
 
