@@ -50,3 +50,11 @@ The log files for nginx are located in `/var/log/nginx` users will need to be ro
 The tomcat logs will be located in `/var/log/tomcat7` users will need to be root, sudo or a member of the `adm` (administrators) group to access the log files.
 
 The Lucee logs will be in `/opt/lucee/config/server/lucee-server/context/logs` for the server context or `/opt/lucee/config/web/{server-context-id}/logs` these directories are owned by tomcat7:tomcat7
+
+## Setting up MySQL Users
+
+If you are using MySQL, you can create users using the `mysql_setpermission` command. For example:
+
+    mysql_setpermission --user root --password
+
+This is a simple wizard that guides the creation of MySQL users, it makes it easy to create a user that only has `SELECT`, `INSERT`, `UPDATE`, `DELETE` permission on a given DB. It is also useful for creating other users for development use, or administration. Much easier than using the SQL commands.
